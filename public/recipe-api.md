@@ -22,6 +22,7 @@ recipe.json:
   "about": "An interactive listening guide with sourced artist profiles.",
   "instructions": "Start with a city and a recording. Research its artists, venues, and labels. Preserve source URLs and distinguish verified facts from conflicting accounts. Build a listening guide with legitimate embeds.",
   "source_url": "https://example.com/source",
+  "github_url": "https://github.com/you/your-repo",
   "tools_used": "Web research, YouTube embeds, HTML/CSS/JavaScript",
   "url": "https://example.com/experience",
   "screenshot": "https://example.com/cover.jpg",
@@ -32,7 +33,7 @@ recipe.json:
 }
 ```
 
-Replace example URLs with real public HTTPS URLs. Required: id, name, description, about, instructions, url, screenshot. Optional: source_url, tools_used, category (default Discover), embed_mode (external), permissions ([]), status (published). Categories: Discover, Artifacts, Make music, Sound toys, Tools. Embedded experiences may request only camera and/or microphone. Existing entries retain their creator, ownership, and kind. Omitted optional fields reset to their defaults; send the complete record when updating.
+Replace example URLs with real public HTTPS URLs. Required: id, name, description, about, instructions, url, screenshot. Optional: source_url, github_url (a github.com link), tools_used, category (default Discover), embed_mode (external), permissions ([]), status (published). Categories: Discover, Artifacts, Make music, Sound toys, Tools. Embedded experiences may request only camera and/or microphone. Existing entries retain their creator, ownership, and kind. Omitted optional fields reset to their defaults; send the complete record when updating.
 
 IDs are globally unique, 3–80 lowercase letters, digits or hyphens. Repeating a PUT with the same id updates that creator's entry, so retries do not duplicate it. A different creator's id is rejected. Use status draft to keep it out of the public collection, then published when ready. Trusted agent keys publish directly; normal web submissions go through moderator review.
 

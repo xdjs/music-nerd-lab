@@ -1,5 +1,5 @@
 import React,{useState,useRef,useEffect} from 'react';
-import {Copy,Check,ArrowUpRight} from 'lucide-react';
+import {Copy,Check,ArrowUpRight,Github} from 'lucide-react';
 import fallbackRecipe from './medellin-recipe.txt?raw';
 import './recipe.css';
 
@@ -28,6 +28,7 @@ export function ExperienceRecipe({app}){
   <span className="sr-only" role="status">{copied?'Full protocol copied to clipboard.':fallback?'Automatic copying is unavailable. Select and copy the protocol below.':''}</span>
   {fallback&&<label className="recipe-manual">Select and copy the protocol below.<textarea ref={manual} readOnly value={recipe.trim()} aria-label="Protocol for manual copying"/></label>}
   {app?.source_url&&<p><a className="text-button" href={app.source_url} target="_blank" rel="noreferrer">Starting source <ArrowUpRight size={14}/></a></p>}
+  {app?.github_url&&<p><a className="text-button" href={app.github_url} target="_blank" rel="noreferrer"><Github size={14} aria-hidden="true"/>GitHub repo <ArrowUpRight size={14}/></a></p>}
   <div className="recipe-notes">
    <details><summary>What actually powered this version</summary>{app?.tools_used?<div className="recipe-proposal"><p style={{whiteSpace:'pre-wrap'}}>{app.tools_used}</p></div>:<ul>
     <li><strong>Apify API:</strong> <code>apify/instagram-reel-scraper</code>, with <code>includeTranscript: true</code>.</li>
