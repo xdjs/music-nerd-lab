@@ -4,7 +4,7 @@ import {ImageField} from './community/Forms';
 import {categories} from './data';
 import './inline-edit.css';
 const PageEditContext=React.createContext(null);
-const fields={'Title':'name','Description':'description','Cookbook':'about','Recipe prompt':'instructions','Tools and limits':'tools_used','Starting source':'source_url','Experience URL':'url','Category':'category','Cover image':'screenshot','Display':'embed_mode','Camera and microphone access':'permissions'};
+const fields={'Title':'name','Description':'description','Cookbook':'about','Recipe prompt':'instructions','Tools and limits':'tools_used','Starting source':'source_url','GitHub repo':'github_url','Experience URL':'url','Category':'category','Cover image':'screenshot','Display':'embed_mode','Camera and microphone access':'permissions'};
 export function PageEditor({onSave,children}){
  const [editing,setEditing]=useState(false),[patch,setPatch]=useState({}),[busy,setBusy]=useState(false),[uploads,setUploads]=useState({}),[error,setError]=useState('');
  const root=useRef(),trigger=useRef();

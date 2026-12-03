@@ -23,7 +23,7 @@ export async function communityAction(tx,user,action,input={}){
  }
  if(!profile)throw Object.assign(Error('Create your Lab profile to continue.'),{status:409});
  if(action==='editRecipe'){
-  const allowed=['name','description','about','url','screenshot','category','instructions','source_url','tools_used','embed_mode','permissions'];
+  const allowed=['name','description','about','url','screenshot','category','instructions','source_url','github_url','tools_used','embed_mode','permissions'];
   const patch=input.patch;
   if(!patch||typeof patch!=='object'||Array.isArray(patch)||!Object.keys(patch).length||Object.keys(patch).some(k=>!allowed.includes(k)))throw Object.assign(Error('Invalid recipe fields.'),{status:400});
   const [existing]=await tx`select * from public.mn_apps where id=${input.id} for update`;
@@ -37,7 +37,7 @@ export async function communityAction(tx,user,action,input={}){
  if(action==='protocol'){
   const a=validateApp(input.protocol);if(!['draft','pending'].includes(input.status))throw Object.assign(Error('Submit for review before publishing.'),{status:400});
   const row={id:a.id||randomUUID(),creator:profile.id,owner_id:user.id,kind:'external',status:input.status==='pending'&&publisher?'published':input.status};
-  for(const key of ['name','description','about','url','screenshot','category','instructions','source_url','tools_used','embed_mode','permissions'])row[key]=a[key];
+  for(const key of ['name','description','about','url','screenshot','category','instructions','source_url','github_url','tools_used','embed_mode','permissions'])row[key]=a[key];
   const [existing]=await tx`select id,owner_id,status from public.mn_apps where id=${row.id}`;
   if(existing){if(existing.status==='archived'&&!moderator)throw Object.assign(Error('Ask an admin to restore this protocol before editing it.'),{status:403});if(existing.owner_id!==user.id)throw Object.assign(Error('You can only edit your own protocol.'),{status:403});const updates={...row};delete updates.id;delete updates.creator;delete updates.owner_id;delete updates.kind;await tx`update public.mn_apps set ${tx(updates)} where id=${row.id} and owner_id=${user.id}`;}
   else await tx`insert into public.mn_apps ${tx(row)}`;
